@@ -1,0 +1,163 @@
+<div
+  class="flex h-screen w-full overflow-hidden bg-[#f0f9ff] text-slate-900 selection:bg-teal-500 selection:text-white">
+
+  <!-- Sidebar -->
+  <!-- CHANGED: bg-white/5 -> bg-white, border-white/10 -> border-slate-200, Added shadow-xl -->
+  <aside
+    class="w-20 lg:w-64 flex-shrink-0 flex flex-col items-center lg:items-stretch border-r border-slate-200 bg-white shadow-xl z-50 transition-all duration-300">
+
+    <!-- Logo -->
+    <!-- Logo -->
+    <div
+      class="h-20 flex items-center justify-center lg:justify-start lg:px-6 border-b border-slate-100 bg-white/50 backdrop-blur-sm">
+      <div class="flex items-center gap-3">
+        <!-- Brand Icon (Greenish/Emerald) -->
+        <div
+          class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 ring-1 ring-emerald-500/10">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="hidden lg:block">
+          <span class="font-outfit font-bold text-xl tracking-wide text-slate-800 block leading-none">MWA</span>
+          <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">Photo Gallery</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 flex flex-col gap-2 p-3 lg:px-4 mt-4">
+
+      <!-- CHANGED: Active state to Teal-50 light background -->
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item group">
+        <div
+          class="icon-box group-hover:bg-emerald-50 group-hover:text-emerald-600 group-[.active]:bg-emerald-50 group-[.active]:text-emerald-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+        </div>
+        <span class="label">Gallery Overview</span>
+        <div class="active-indicator bg-emerald-500"></div>
+      </a>
+
+      <a routerLink="/clusters" routerLinkActive="active" class="nav-item group">
+        <div class="icon-box group-hover:bg-purple-50 group-hover:text-purple-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+        </div>
+        <span class="label">Clusters</span>
+      </a>
+
+      <a routerLink="/performance" routerLinkActive="active" class="nav-item group">
+        <div class="icon-box group-hover:bg-green-50 group-hover:text-green-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <span class="label">Performance</span>
+      </a>
+
+      <div class="my-2 border-t border-slate-100"></div>
+
+      <a routerLink="/debug" routerLinkActive="active" class="nav-item group">
+        <div class="icon-box group-hover:bg-orange-50 group-hover:text-orange-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </div>
+        <span class="label">Debug</span>
+      </a>
+
+    </nav>
+
+    <!-- System Stats (New) -->
+    <div class="mt-auto p-4 border-t border-slate-100">
+      <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">System Status (Live)</h3>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse"></div>
+              <span class="text-xs text-slate-600 font-medium">Memory</span>
+            </div>
+            <span class="text-xs font-mono font-bold text-slate-800">{{ stats().memory }}</span>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+              <span class="text-xs text-slate-600 font-medium">LCP</span>
+            </div>
+            <span class="text-xs font-mono font-bold text-slate-800">{{ stats().lcp }}</span>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-purple-500"></div>
+              <span class="text-xs text-slate-600 font-medium">CLS</span>
+            </div>
+            <span class="text-xs font-mono font-bold text-slate-800">{{ stats().cls }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Profile Stub -->
+    <div class="p-4 border-t border-slate-100">
+      <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-r from-teal-400 to-cyan-300"></div>
+        <div class="hidden lg:block">
+          <div class="text-sm font-medium text-slate-700">User</div>
+          <div class="text-xs text-slate-400">Pro Plan</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 overflow-y-auto overflow-x-hidden relative scroll-smooth flex flex-col">
+    <!-- Clean light bg -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-[#f0f9ff]"></div>
+
+    <!-- Content Container -->
+    <div class="relative z-10 w-full flex-1">
+      <router-outlet></router-outlet>
+    </div>
+
+    <!-- Footer (New) -->
+    <footer class="relative z-10 py-8 border-t border-slate-200 bg-white/50 backdrop-blur-sm mt-auto">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col items-center justify-center gap-4 text-center">
+
+          <div class="flex items-center gap-2 mb-2">
+            <div
+              class="w-6 h-6 rounded bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+              <span class="text-white text-xs font-bold">M</span>
+            </div>
+            <span class="text-sm font-bold text-slate-800 tracking-wide">MWA Photo Gallery</span>
+          </div>
+
+          <p class="text-sm text-slate-500">
+            © 2025 MWA Photo Gallery. All rights reserved.
+          </p>
+
+          <div class="flex gap-6 text-xs font-medium text-slate-400">
+            <a href="#" class="hover:text-emerald-600 transition-colors">Privacy</a>
+            <span class="text-slate-300">&middot;</span>
+            <a href="#" class="hover:text-emerald-600 transition-colors">Terms</a>
+            <span class="text-slate-300">&middot;</span>
+            <a href="#" class="hover:text-emerald-600 transition-colors">Status</a>
+          </div>
+
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>

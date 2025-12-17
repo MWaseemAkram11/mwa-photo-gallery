@@ -1,0 +1,102 @@
+/* Global Styles */
+:host {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-outfit {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Custom Scrollbar - Light Theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  /* Slate-400 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* Nav Item Styling - Light Theme */
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  color: #64748b;
+  /* Slate-500 */
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    background: #f1f5f9;
+    /* Slate-100 */
+    color: #0f172a;
+    /* Slate-900 */
+  }
+
+  &.active {
+    background: #e0f2fe;
+    /* Sky-100 */
+    color: #0f172a;
+    /* Slate-900 */
+
+    .icon-box {
+      color: #0d9488;
+      /* Teal-600 */
+      background: white;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .active-indicator {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+}
+
+.icon-box {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  color: #94a3b8;
+  /* Slate-400 */
+}
+
+.label {
+  margin-left: 0.75rem;
+  font-weight: 500;
+  display: none;
+
+  @media (min-width: 1024px) {
+    display: block;
+  }
+}
+
+.active-indicator {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 1.5rem;
+  background: #0d9488;
+  /* Teal-600 */
+  border-radius: 0 4px 4px 0;
+  transition: transform 0.2s;
+  opacity: 0;
+}
